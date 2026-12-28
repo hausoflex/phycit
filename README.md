@@ -27,7 +27,7 @@ For developers and scripting, Phycit also has a command-line interface.
 Requires Python 3.10 or newer.
 
 ```console
-git clone https://github.com/hauseoflex/phycit.git
+git clone https://github.com/hausoflex/phycit.git
 cd phycit
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
