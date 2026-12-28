@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phycit — Citations</title>
+  <style>
+    /* Monochrome iOS Design Tokens */
+    :root {
+      --bg-canvas: #000000;
+      --bg-widget: #121212;
+      --bg-widget-elevated: #1c1c1e;
+      --bg-widget-hover: #242426;
+      --bg-input: #09090b;
+      --border-hairline: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.62);
+      --text-tertiary: rgba(255, 255, 255, 0.38);
+      --accent-solid: #ffffff;
+      --accent-text: #000000;
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      --font-serif: "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Strictly Zero-Scroll Full-Viewport Canvas */
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 55%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Master Bento Layout */
+    .bento-app {
+      width: 100%;
+      height: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(14px, 2.2vh, 24px) clamp(16px, 2.5vw, 32px);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: clamp(12px, 1.8vh, 18px);
+    }
+
+    /* 1. Compact Header Bar */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-group h1 {
+      font-size: clamp(22px, 2.6vh, 28px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .brand-group p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-widget);
+      border: 1px solid var(--border-hairline);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Phycit's smiley, shown in the status pills */
+    .status-dot {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cellipse%20cx%3D%224%22%20cy%3D%224.6%22%20rx%3D%221%22%20ry%3D%221.3%22%20fill%3D%22%23ffffff%22/%3E%3Cellipse%20cx%3D%228%22%20cy%3D%224.6%22%20rx%3D%221%22%20ry%3D%221.3%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M2.6%207.2%20Q6%2010.2%209.4%207.2%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    .version-pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      background: var(--bg-widget-elevated);
+      border: 1px solid var(--border-hairline);
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Bento Grid Matrix (Fits 100% of remaining viewport height) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 0.9fr);
+      gap: clamp(12px, 1.8vh, 18px);
+      min-height: 0;
+      height: 100%;
+    }
+
+    /* Base Widget Tile */
+    .widget {
+      background: var(--bg-widget);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: clamp(16px, 2.2vh, 22px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .widget-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      background: var(--bg-widget-elevated);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* 2. Source Input Widget */
+    .widget-source {
+      grid-column: span 8;
+      grid-row: 1;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 18px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-tertiary);
+      pointer-events: none;
+    }
+
+    .source-input {
+      width: 100%;
+      height: 100%;
+      max-height: 76px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 0 18px 0 46px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: clamp(15px, 1.8vw, 17px);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .source-input:focus {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+    }
+
+    /* 3. File Upload Widget (Native File Picker via Label) */
+    .widget-upload {
+      grid-column: span 4;
+      grid-row: 1 / span 2;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px dashed rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .widget-upload:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .widget-upload:active {
+      transform: scale(0.985);
+    }
+
+    .upload-input-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .upload-icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--bg-widget-elevated);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+
+    .upload-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .upload-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      max-width: 220px;
+    }
+
+    .upload-formats {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .format-chip {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+
+    /* 4. Independent Standalone Style Buttons (No surrounding box/card, clean gap) */
+    .style-buttons-standalone {
+      grid-column: span 4;
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(12px, 1.8vh, 18px);
+      min-height: 0;
+      min-width: 0;
+    }
+
+    .segment {
+      appearance: none;
+      border: none;
+      background: var(--bg-widget-elevated);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: clamp(16px, 2vw, 19px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      border-radius: var(--radius-xl);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+      transition: all 0.2s ease;
+    }
+
+    .segment:hover:not(.active) {
+      background: var(--bg-widget-hover);
+      color: var(--text-primary);
+    }
+
+    .segment:active {
+      transform: scale(0.975);
+    }
+
+    .segment.active {
+      background: var(--accent-solid);
+      color: var(--accent-text);
+      box-shadow: 0 18px 36px rgba(255, 255, 255, 0.08);
+    }
+
+    .widget-generate {
+      grid-column: span 4;
+      grid-row: 2;
+      background: var(--accent-solid);
+      color: var(--accent-text);
+      border: none;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+    }
+
+    .widget-generate:hover {
+      opacity: 0.92;
+    }
+
+    .widget-generate:active {
+      transform: scale(0.975);
+    }
+
+    .widget-generate .action-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .widget-generate .action-sub {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.62;
+    }
+
+    /* 6. Citation Output Widget */
+    .widget-citation {
+      grid-column: span 6;
+      grid-row: 3;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .citation-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      font-family: var(--font-serif);
+      font-size: clamp(14px, 1.5vw, 16px);
+      line-height: 1.5;
+      color: var(--text-primary);
+      word-break: break-word;
+      overflow: hidden;
+    }
+
+    .citation-box a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* 7 & 8. Tactile Action Button Widgets (Copy & Clear) */
+    .widget-action-tile {
+      appearance: none;
+      background: var(--bg-widget-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+    }
+
+    .widget-action-tile:hover {
+      background: var(--bg-widget-hover);
+      border-color: var(--border-strong);
+    }
+
+    .widget-action-tile:active {
+      transform: scale(0.97);
+    }
+
+    .widget-copy {
+      grid-column: span 1;
+      grid-row: 3;
+    }
+
+    .widget-clear {
+      grid-column: span 1;
+      grid-row: 3;
+    }
+
+    .tile-icon {
+      width: 22px;
+      height: 22px;
+      color: var(--text-primary);
+    }
+
+    .tile-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* 9. Notes Info Widget */
+    .widget-notes {
+      grid-column: span 4;
+      grid-row: 3;
+      background: rgba(255, 255, 255, 0.03);
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .notes-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notes-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .notes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: auto 0;
+    }
+
+    .notes-list li {
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .notes-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+    }
+
+    /* ==========================================================
+       Loading screen. Only opacity and transform are animated,
+       which the graphics hardware handles cheaply. No blur
+       filters, glows, or large shadows are animated.
+       ========================================================== */
+
+    [hidden] { display: none !important; }
+
+    :root {
+      --splash-border: rgba(255, 255, 255, 0.12);
+      --splash-secondary: rgba(255, 255, 255, 0.5);
+      --splash-tertiary: rgba(255, 255, 255, 0.32);
+      --radius-squircle: 28px;
+    }
+
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg-canvas);
+      overflow: hidden;
+    }
+
+    .splash-screen.is-leaving {
+      animation: splash-out 1.2s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+      pointer-events: none;
+    }
+
+    .brand-center {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    /* Squircle emblem */
+    .emblem-frame {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: var(--radius-squircle);
+      background: linear-gradient(180deg, #1b1b1e 0%, #101012 100%);
+      border: 1px solid var(--splash-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation:
+        emblem-in 1.4s cubic-bezier(0.2, 0.9, 0.25, 1.3) both,
+        float 3.6s ease-in-out 1.4s infinite;
+    }
+
+    /* Ring that pulses out once when loading completes */
+    .emblem-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .is-done .emblem-frame::after {
+      animation: ring 1s ease-out both;
+    }
+
+    /* Three dots orbiting the emblem while loading */
+    .orbit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      animation: spin 2.4s linear infinite;
+      transition: opacity 0.5s ease;
+    }
+
+    .orbit span {
+      position: absolute;
+      left: -3px;
+      top: -3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      transform: rotate(var(--a)) translateY(-80px);
+    }
+
+    .is-done .orbit {
+      animation: none;
+      opacity: 0;
+    }
+
+    /* Smiley: the mouth is the progress bar */
+    .smiley-svg {
+      width: 64px;
+      height: 64px;
+      display: block;
+      overflow: visible;
+    }
+
+    .smiley-eye {
+      fill: #ffffff;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blink 5s infinite;
+    }
+
+    #smiley-eye-right {
+      animation-delay: 0.08s;
+    }
+
+    .smiley-mouth {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 5.5;
+      stroke-linecap: round;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      stroke-opacity: 0;
+    }
+
+    .is-done .smiley-eye {
+      animation: happy 0.8s ease-out both;
+    }
+
+    /* Wordmark: letters rise in one by one, then hop once when done */
+    .brand-wordmark {
+      font-size: clamp(36px, 6vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .brand-wordmark .ch {
+      display: inline-block;
+      animation: letter-in 1.2s cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
+      animation-delay: calc(var(--i) * 130ms + 500ms);
+    }
+
+    .is-done .brand-wordmark .ch {
+      animation: letter-hop 0.7s ease-out both;
+      animation-delay: calc(var(--i) * 50ms);
+    }
+
+    .wordmark-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-subtitle {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--splash-secondary);
+    }
+
+    .brand-subtitle .word {
+      display: inline-block;
+      animation: word-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-delay: calc(var(--i) * 120ms + 1600ms);
+    }
+
+    /* Status line: stage label and live percentage */
+    .brand-status {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--splash-tertiary);
+      font-variant-numeric: tabular-nums;
+      animation: word-in 1s ease-out 2.4s both;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      animation: pulse-dot 1.6s ease-in-out infinite;
+    }
+
+    .is-done .live-dot {
+      animation: none;
+      opacity: 0;
+    }
+
+    .swap {
+      animation: swap-in 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+    }
+
+    /* App reveal: header and widgets rise out one after another */
+    body.is-ready .app-header,
+    body.is-ready .bento-grid > * {
+      animation: widget-in 1s cubic-bezier(0.2, 0.9, 0.25, 1.05) backwards;
+      animation-delay: calc(var(--i, 0) * 110ms);
+    }
+
+    @keyframes emblem-in {
+      from { opacity: 0; transform: scale(0.5) rotate(-12deg); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50%      { transform: translate3d(0, -6px, 0); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes blink {
+      0%, 42%, 48%, 100% { transform: scaleY(1); }
+      45%                { transform: scaleY(0.1); }
+    }
+
+    @keyframes happy {
+      0%   { transform: scaleY(1); }
+      35%  { transform: scaleY(0.2); }
+      70%  { transform: scaleY(1.15); }
+      100% { transform: scaleY(1); }
+    }
+
+    @keyframes ring {
+      from { opacity: 0.9; transform: scale(1); }
+      to   { opacity: 0;   transform: scale(1.7); }
+    }
+
+    @keyframes letter-in {
+      from { opacity: 0; transform: translate3d(0, 0.6em, 0) rotate(10deg) scale(0.6); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes letter-hop {
+      0%   { transform: translate3d(0, 0, 0); }
+      40%  { transform: translate3d(0, -12px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes word-in {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes swap-in {
+      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50%      { opacity: 1;    transform: scale(1.2); }
+    }
+
+    @keyframes widget-in {
+      from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.95); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes splash-out {
+      from { opacity: 1; transform: scale(1); }
+      to   { opacity: 0; transform: scale(1.04); }
+    }
+    .cite-line {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: inherit;
+      line-height: 1.5;
+    }
+
+    .cite-line.is-error {
+      font-family: var(--font-sans);
+      color: var(--text-secondary);
+    }
+
+    .cite-label {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .cite-more {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+    /* Panel placement and transition (same window) */
+    .bv-view {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--bg-canvas);
+      background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06), transparent 55%);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 16px, 0) scale(0.985);
+      transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.45s;
+    }
+
+    body.is-batch .bv-view {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    .bento-app {
+      transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    body.is-batch .bento-app {
+      opacity: 0;
+      transform: scale(0.985);
+      pointer-events: none;
+    }
+
+    .upload-multi {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-widget-elevated);
+      border: 1px solid var(--border-strong);
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .upload-multi:hover { background: var(--bg-widget-hover); }
+
+    /* The main page sets three grid rows. The panel has one row that fills the window. */
+    .bv-view .bento-grid {
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    /* Approved design, scoped to the panel */
+    .bv-view {
+      --bg-canvas: #000000;
+      --bg-widget: #121212;
+      --bg-widget-elevated: #1c1c1e;
+      --bg-widget-hover: #242426;
+      --bg-input: #09090b;
+      --border-hairline: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.62);
+      --text-tertiary: rgba(255, 255, 255, 0.38);
+      --accent-solid: #ffffff;
+      --accent-text: #000000;
+      --radius-xl: 24px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      --font-serif: "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    }
+    .bv-view, .bv-view * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    .bv-view .bv-app {
+      width: 100%;
+      height: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(14px, 2.2vh, 24px) clamp(16px, 2.5vw, 32px);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: clamp(12px, 1.8vh, 18px);
+    }
+    .bv-view .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 2px;
+    }
+    .bv-view .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .bv-view .btn-back {
+      appearance: none;
+      background: var(--bg-widget-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+    .bv-view .btn-back:hover {
+      background: var(--bg-widget-hover);
+      border-color: var(--border-strong);
+    }
+    .bv-view .btn-back:active {
+      transform: scale(0.96);
+    }
+    .bv-view .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-width: 0;
+    }
+    .bv-view .brand-group h1 {
+      font-size: clamp(20px, 2.4vh, 26px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .bv-view .brand-group p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bv-view .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .bv-view .count-badge {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-secondary);
+      background: var(--bg-widget);
+      border: 1px solid var(--border-hairline);
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .bv-view .style-buttons-standalone {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bv-view .style-btn {
+      appearance: none;
+      border: none;
+      background: var(--bg-widget-elevated);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .bv-view .style-btn:hover:not(.active) {
+      background: var(--bg-widget-hover);
+      color: var(--text-primary);
+    }
+    .bv-view .style-btn:active {
+      transform: scale(0.96);
+    }
+    .bv-view .style-btn.active {
+      background: var(--accent-solid);
+      color: var(--accent-text);
+    }
+    .bv-view .bento-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: clamp(12px, 1.8vh, 18px);
+      min-height: 0;
+      height: 100%;
+    }
+    .bv-view .widget {
+      background: var(--bg-widget);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-xl);
+      padding: clamp(16px, 2.2vh, 22px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+    .bv-view .widget-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .bv-view .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .bv-view .meta-pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      background: var(--bg-widget-elevated);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .bv-view .widget-files {
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .bv-view .files-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 0;
+      justify-content: flex-start;
+    }
+    .bv-view .file-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: clamp(12px, 1.8vh, 18px) clamp(14px, 1.8vw, 20px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .bv-view .file-row:hover {
+      border-color: var(--border-strong);
+      background: #0f0f11;
+    }
+    .bv-view .file-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+      flex: 1;
+    }
+    .bv-view .file-name {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bv-view .file-citation {
+      font-family: var(--font-serif);
+      font-size: clamp(13.5px, 1.45vw, 15px);
+      line-height: 1.45;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bv-view .file-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .bv-view .btn-copy-row {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-tertiary);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .bv-view .file-row:hover .btn-copy-row, .bv-view .btn-copy-row:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+    .bv-view .btn-copy-row:hover {
+      background: var(--bg-widget-elevated);
+      color: var(--text-primary);
+    }
+    .bv-view .btn-copy-row:active {
+      transform: scale(0.92);
+    }
+    .bv-view .btn-remove {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-tertiary);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+    .bv-view .btn-remove:hover {
+      background: var(--bg-widget-elevated);
+      color: var(--text-primary);
+    }
+    .bv-view .btn-remove:active {
+      transform: scale(0.92);
+    }
+    .bv-view .files-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .bv-view .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-widget-elevated);
+      border: 1px solid var(--border-hairline);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+    }
+    .bv-view .status-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 0;
+      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cellipse%20cx%3D%224%22%20cy%3D%224.6%22%20rx%3D%221%22%20ry%3D%221.3%22%20fill%3D%22%23ffffff%22/%3E%3Cellipse%20cx%3D%228%22%20cy%3D%224.6%22%20rx%3D%221%22%20ry%3D%221.3%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M2.6%207.2%20Q6%2010.2%209.4%207.2%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    .bv-view .files-hint {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+    .bv-view .actions-column {
+      display: grid;
+      grid-template-rows: 1.15fr 0.75fr 0.75fr 1fr;
+      gap: clamp(10px, 1.5vh, 14px);
+      min-height: 0;
+    }
+    .bv-view .widget-add-files {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1.5px dashed rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .bv-view .widget-add-files:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+    .bv-view .widget-add-files:active {
+      transform: scale(0.98);
+    }
+    .bv-view .upload-input-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .bv-view .icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-widget-elevated);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+    }
+    .bv-view .add-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+    .bv-view .add-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .bv-view .widget-action-tile {
+      appearance: none;
+      background: var(--bg-widget-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+    }
+    .bv-view .widget-action-tile:hover {
+      background: var(--bg-widget-hover);
+      border-color: var(--border-strong);
+    }
+    .bv-view .widget-action-tile:active {
+      transform: scale(0.975);
+    }
+    .bv-view .tile-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .bv-view .widget-cite-all {
+      appearance: none;
+      background: var(--accent-solid);
+      color: var(--accent-text);
+      border: none;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+    }
+    .bv-view .widget-cite-all:hover {
+      opacity: 0.92;
+    }
+    .bv-view .widget-cite-all:active {
+      transform: scale(0.975);
+    }
+    .bv-view .cite-all-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .bv-view .cite-all-sub {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.62;
+    }
+    /* Custom title bar (replaces the Windows one) */
+    .titlebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 38px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 300;
+      user-select: none;
+    }
+
+    .titlebar-drag {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-left: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .titlebar-drag svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .titlebar-controls {
+      display: flex;
+    }
+
+    .tb-btn {
+      width: 46px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tb-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    .tb-btn.tb-close:hover {
+      background: #c42b1c;
+      color: #ffffff;
+    }
+
+    .tb-btn svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    /* Keep the page clear of the title bar */
+    .bento-app {
+      margin-top: 38px;
+      height: calc(100% - 38px);
+    }
+
+    .bv-view {
+      top: 38px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-drag pywebview-drag-region">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="1" y="1" width="22" height="22" rx="6" fill="#1c1c1e" stroke="rgba(255,255,255,0.12)"/>
+        <ellipse cx="8.5" cy="9.5" rx="1.4" ry="1.8" fill="#ffffff"/>
+        <ellipse cx="15.5" cy="9.5" rx="1.4" ry="1.8" fill="#ffffff"/>
+        <path d="M7 14.5 Q12 19 17 14.5" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>Phycit</span>
+    </div>
+    <div class="titlebar-controls">
+      <button type="button" class="tb-btn" id="tb-min" aria-label="Minimize">
+        <svg viewBox="0 0 10 10" aria-hidden="true"><line x1="0" y1="5" x2="10" y2="5" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button type="button" class="tb-btn" id="tb-max" aria-label="Maximize or restore">
+        <svg id="tb-icon-maximize" viewBox="0 0 10 10" aria-hidden="true" style="display: none"><rect x="0.6" y="0.6" width="8.8" height="8.8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        <svg id="tb-icon-restore" viewBox="0 0 10 10" aria-hidden="true"><rect x="2.4" y="0.6" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M0.6 3 V9.4 H7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+      <button type="button" class="tb-btn tb-close" id="tb-close" aria-label="Close">
+        <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0 L10 10 M10 0 L0 10" stroke="currentColor" stroke-width="1.2"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="splash-screen" id="splash-screen" role="status" aria-label="Loading Phycit">
+
+    <section class="brand-center" id="brand-center">
+      <div class="emblem-frame" id="smiley-squircle" aria-hidden="true">
+        <div class="orbit">
+          <span style="--a: 0deg"></span>
+          <span style="--a: 120deg"></span>
+          <span style="--a: 240deg"></span>
+        </div>
+        <svg class="smiley-svg" id="smiley-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle class="smiley-eye" id="smiley-eye-left" cx="21" cy="24" r="4" />
+          <circle class="smiley-eye" id="smiley-eye-right" cx="43" cy="24" r="4" />
+          <path class="smiley-mouth" id="smiley-mouth" pathLength="100" d="M 18 37 Q 32 51 46 37" />
+        </svg>
+      </div>
+
+      <div class="wordmark-group">
+        <h1 class="brand-wordmark" id="brand-wordmark">Phycit</h1>
+        <p class="brand-subtitle" id="brand-subtitle">Citations are one click away.</p>
+        <p class="brand-status">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="brand-stage">Warming up</span>
+          <span aria-hidden="true">·</span>
+          <span id="progress-count">0%</span>
+        </p>
+      </div>
+    </section>
+  </div>
+
+
+  <main class="bento-app">
+    <!-- 1. Compact Header Bar -->
+    <header class="app-header">
+      <div class="brand-group">
+        <h1>Phycit</h1>
+        <p>Citations are one click away.</p>
+      </div>
+      <div class="header-meta">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Ready</span>
+        </div>
+        <span class="version-pill">v0.1.0</span>
+      </div>
+    </header>
+
+    <!-- Zero-Scroll Bento Widget Grid -->
+    <div class="bento-grid">
+      <!-- 2. Source Input Widget -->
+      <section class="widget widget-source" aria-label="Source Input">
+        <div class="widget-header">
+          <span class="section-label">Source</span>
+          <span class="badge">URL / ISBN</span>
+        </div>
+
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+          <input type="text" class="source-input" placeholder="Paste a URL or ISBN..." aria-label="Source URL or ISBN" />
+        </div>
+      </section>
+
+      <!-- 3. File Upload Widget (Native File Picker) -->
+      <label class="widget widget-upload" for="document-upload">
+        <input id="document-upload" type="file" class="upload-input-hidden" accept=".pdf,.docx,.xlsx" />
+        <div class="upload-icon-circle" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <div>
+          <div class="upload-title">Upload File</div>
+          <p class="upload-subtitle">Drop file or click to browse</p>
+        </div>
+        <div class="upload-formats" aria-hidden="true">
+          <span class="format-chip">PDF</span>
+          <span class="format-chip">DOCX</span>
+          <span class="format-chip">XLSX</span>
+        </div>
+        <button type="button" class="upload-multi" id="open-multi">Upload multiple files</button>
+      </label>
+
+      <!-- 4. Independent Standalone Style Buttons (No surrounding card/box, clean gap) -->
+      <div class="style-buttons-standalone" role="tablist" aria-label="Citation Style">
+        <button type="button" class="segment active" aria-selected="true">APA 7</button>
+        <button type="button" class="segment" aria-selected="false">MLA 9</button>
+      </div>
+
+      <!-- 5. Generate Standalone Action Widget -->
+      <button type="button" class="widget widget-generate" aria-label="Generate Citation">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+        <span class="action-title">Generate</span>
+        <span class="action-sub">Format citation</span>
+      </button>
+
+      <!-- 6. Citation Output Widget -->
+      <section class="widget widget-citation" aria-label="Generated Citation">
+        <div class="widget-header">
+          <span class="section-label">Citation</span>
+          <span class="badge">APA 7</span>
+        </div>
+        <div class="citation-box">
+          Generate a citation to see it here.
+        </div>
+      </section>
+
+      <!-- 7. Copy Widget -->
+      <button type="button" class="widget widget-action-tile widget-copy" aria-label="Copy Citation">
+        <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span class="tile-label">Copy</span>
+      </button>
+
+      <!-- 8. Clear Widget -->
+      <button type="button" class="widget widget-action-tile widget-clear" aria-label="Clear Source and Citation">
+        <svg class="tile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+          <path d="M10 11v6"></path>
+          <path d="M14 11v6"></path>
+          <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+        </svg>
+        <span class="tile-label">Clear</span>
+      </button>
+
+      <!-- 9. Notes Widget -->
+      <section class="widget widget-notes" aria-label="Citation Notes">
+        <div class="notes-header">
+          <svg class="notes-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <span class="section-label">Notes</span>
+        </div>
+        <ul class="notes-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <section class="bv-view" id="bv-view" aria-label="Multiple files">
+  <div class="bv-app">
+    <!-- 1. Compact Header Bar -->
+    <header class="app-header">
+      <div class="header-left">
+        <button type="button" class="btn-back" aria-label="Back to single source">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back</span>
+        </button>
+
+        <div class="brand-group">
+          <h1>Multiple files</h1>
+          <p>One citation per file</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span class="count-badge">0 of 10</span>
+
+        <!-- Two completely independent, borderless standalone buttons sitting side by side -->
+        <div class="style-buttons-standalone" role="tablist" aria-label="Citation Style">
+          <button type="button" class="style-btn active" aria-selected="true">APA 7</button>
+          <button type="button" class="style-btn" aria-selected="false">MLA 9</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Main Content Bento Grid -->
+    <div class="bento-grid">
+      <!-- Left/Main Panel: FILES List Widget -->
+      <section class="widget widget-files" aria-label="Uploaded Files List">
+        <div class="widget-header">
+          <span class="section-label">Files</span>
+          <span class="meta-pill">0 of 10</span>
+        </div>
+
+        <div class="files-list">
+        </div>
+
+        <div class="files-footer">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Ready</span>
+          </div>
+          <span class="files-hint">APA 7 format</span>
+        </div>
+      </section>
+
+      <!-- Right Column: Tactile Action Widget Tiles -->
+      <aside class="actions-column" aria-label="Batch Actions">
+        <!-- Add files (Native HTML file picker) -->
+        <label class="widget widget-add-files" for="batch-file-upload">
+          <input id="batch-file-upload" type="file" class="upload-input-hidden" multiple accept=".pdf,.docx,.xlsx" />
+          <div class="icon-circle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="add-title">Add files</div>
+            <div class="add-sub">Up to 10 files</div>
+          </div>
+        </label>
+
+        <!-- Clear -->
+        <button type="button" class="widget widget-action-tile" aria-label="Clear all files">
+          <span class="tile-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+            <span>Clear</span>
+          </span>
+        </button>
+
+        <!-- Copy all -->
+        <button type="button" class="widget widget-action-tile" aria-label="Copy all citations">
+          <span class="tile-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>Copy all</span>
+          </span>
+        </button>
+
+        <!-- Cite all -->
+        <button type="button" class="widget widget-cite-all" aria-label="Cite all files">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+          <span class="cite-all-title">Cite all</span>
+          <span class="cite-all-sub">Format batch</span>
+        </button>
+      </aside>
+    </div>
+  </div>
+  </section>
+  <script>
+    /* Behaviour for the approved design. Markup and styles are unchanged;
+       this block only connects them to the Python backend. */
+    (() => {
+      "use strict";
+
+      const $ = (selector) => document.querySelector(selector);
+
+      const SUPPORTED_EXTENSIONS = ["pdf", "docx", "xlsx"];
+      const MAX_BYTES = 25 * 1024 * 1024;
+      const MIN_FONT_PX = 12;
+      const PLACEHOLDER = "Generate a citation to see it here.";
+
+      const el = {
+        input: $(".source-input"),
+        generate: $(".widget-generate"),
+        generateSub: $(".widget-generate .action-sub"),
+        segments: Array.from(document.querySelectorAll(".segment")),
+        styleBadge: $(".widget-citation .badge"),
+        citation: $(".citation-box"),
+        copy: $(".widget-copy"),
+        copyLabel: $(".widget-copy .tile-label"),
+        clear: $(".widget-clear"),
+        notes: $(".notes-list"),
+        status: $(".status-pill span:last-child"),
+        upload: $("#document-upload"),
+        uploadTitle: $(".upload-title"),
+        uploadSub: $(".upload-subtitle"),
+        batch: $("#open-batch"),
+      };
+
+      const defaults = {
+        generateSub: el.generateSub.textContent,
+        uploadTitle: el.uploadTitle.textContent,
+        uploadSub: el.uploadSub.textContent,
+        status: el.status.textContent,
+      };
+
+      let style = "APA 7";
+      let file = null;          // the one queued file (file mode)
+      let busy = false;
+      let hasResult = false;
+      let copyText = "";
+
+      /* ---------- helpers ---------- */
+
+      const setStatus = (text) => {
+        el.status.textContent = text;
+      };
+
+      const hasLink = () => el.input.value.trim() !== "";
+
+      const shorten = (text, max) =>
+        text.length > max ? `${text.slice(0, max - 1)}…` : text;
+
+      function setBusy(on) {
+        busy = on;
+        el.generate.disabled = on;
+        el.generate.style.opacity = on ? "0.6" : "";
+        el.input.disabled = on;
+        el.generateSub.textContent = on ? "Looking up..." : defaults.generateSub;
+      }
+
+      function readBase64(target) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result).split(",")[1]);
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(target);
+        });
+      }
+
+      /* ---------- upload widget ---------- */
+
+      function updateUploadWidget() {
+        if (!file) {
+          el.uploadTitle.textContent = defaults.uploadTitle;
+          el.uploadSub.textContent = defaults.uploadSub;
+          return;
+        }
+        el.uploadTitle.textContent = shorten(file.name, 24);
+        el.uploadSub.textContent = "Click to replace";
+      }
+
+      /* ---------- results ---------- */
+
+      function resetResult() {
+        hasResult = false;
+        copyText = "";
+        el.citation.style.flexDirection = "";
+        el.citation.style.alignItems = "";
+        el.citation.style.justifyContent = "";
+        el.citation.style.gap = "";
+        el.citation.style.fontSize = "";
+        el.citation.textContent = PLACEHOLDER;
+        renderNotes([]);
+      }
+
+      function appendLinked(parent, text) {
+        for (const part of text.split(/(https?:\/\/\S*[^\s.])/)) {
+          if (!part) continue;
+          if (/^https?:\/\//.test(part)) {
+            const link = document.createElement("a");
+            link.href = part;
+            link.textContent = part;
+            link.addEventListener("click", (event) => event.preventDefault());
+            parent.append(link);
+          } else {
+            parent.append(document.createTextNode(part));
+          }
+        }
+      }
+
+      /* Shrink text to fit, so the citation never needs scrolling. */
+      function fitCitation() {
+        const box = el.citation;
+        box.style.fontSize = "";
+        let size = parseFloat(getComputedStyle(box).fontSize);
+        while (box.scrollHeight > box.clientHeight && size > MIN_FONT_PX) {
+          size -= 1;
+          box.style.fontSize = `${size}px`;
+        }
+      }
+
+      function renderCitation(text) {
+        el.citation.textContent = "";
+        const span = document.createElement("span");
+        appendLinked(span, text);
+        el.citation.append(span);
+        fitCitation();
+      }
+
+      function renderNotes(items) {
+        const lines = items.length ? items : ["No notes for this source."];
+        el.notes.replaceChildren(
+          ...lines.map((text) => {
+            const li = document.createElement("li");
+            li.textContent = text;
+            return li;
+          })
+        );
+      }
+
+      /* ---------- actions ---------- */
+
+      async function run() {
+        if (busy) return;
+
+        const link = el.input.value.trim();
+        if (file && link) {
+          setStatus("File only. Press Clear first before using a link.");
+          return;
+        }
+        if (!file && !link) {
+          setStatus("Paste a link or ISBN, or upload a file.");
+          el.input.focus();
+          return;
+        }
+
+        const api = window.pywebview && window.pywebview.api;
+        if (!api) {
+          setStatus("The app is still starting. Try again in a moment.");
+          return;
+        }
+
+        setBusy(true);
+        setStatus(file ? "Looking up file..." : "Looking up source...");
+
+        let reply;
+        try {
+          reply = file
+            ? await api.cite_file(file.name, await readBase64(file), style)
+            : await api.cite(link, style);
+        } catch {
+          reply = { ok: false, error: "The app could not reach its lookup service." };
+        }
+        setBusy(false);
+
+        if (!reply.ok) {
+          resetResult();
+          setStatus(reply.error);
+          return;
+        }
+
+        hasResult = true;
+        copyText = reply.citation;
+        renderCitation(reply.citation);
+        renderNotes(reply.warnings);
+        setStatus(reply.warnings.length ? "Done, with notes." : "Done.");
+      }
+
+      async function copyCitation() {
+        if (!copyText) return;
+        try {
+          await navigator.clipboard.writeText(copyText);
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(el.citation);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          document.execCommand("copy");
+          selection.removeAllRanges();
+        }
+        el.copyLabel.textContent = "Copied";
+        setTimeout(() => (el.copyLabel.textContent = "Copy"), 1600);
+        setStatus("Copied to clipboard.");
+      }
+
+      function clearAll() {
+        el.input.value = "";
+        file = null;
+        updateUploadWidget();
+        resetResult();
+        setStatus("Cleared.");
+        el.input.focus();
+      }
+
+      /* ---------- events ---------- */
+
+      el.upload.addEventListener("change", () => {
+        const picked = Array.from(el.upload.files);
+        el.upload.value = "";
+        if (!picked.length) return;
+
+        if (hasLink()) {
+          setStatus("Link only. Press Clear first before uploading a file.");
+          return;
+        }
+
+        const chosen = picked[0];
+        const extension = chosen.name.split(".").pop().toLowerCase();
+        if (!SUPPORTED_EXTENSIONS.includes(extension)) {
+          setStatus("Only PDF, DOCX and XLSX files can be cited.");
+          return;
+        }
+        if (chosen.size > MAX_BYTES) {
+          setStatus("That file is larger than 25 MB.");
+          return;
+        }
+
+        file = chosen;
+        updateUploadWidget();
+        if (hasResult) resetResult();
+
+        setStatus(
+          picked.length > 1
+            ? "One file here. Use Batch to cite several."
+            : "File ready. Press Generate."
+        );
+      });
+
+      el.input.addEventListener("input", () => {
+        if (file && hasLink()) {
+          el.input.value = "";
+          setStatus("File only. Press Clear first before using a link.");
+        }
+      });
+
+      el.generate.addEventListener("click", run);
+      el.copy.addEventListener("click", copyCitation);
+      el.clear.addEventListener("click", clearAll);
+
+      el.input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          run();
+        }
+      });
+
+      el.segments.forEach((segment) => {
+        segment.addEventListener("click", () => {
+          if (segment.classList.contains("active")) return;
+          el.segments.forEach((other) => {
+            const on = other === segment;
+            other.classList.toggle("active", on);
+            other.setAttribute("aria-selected", String(on));
+          });
+          style = segment.textContent.trim();
+          el.styleBadge.textContent = style;
+          if (hasResult) run();
+        });
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !document.body.classList.contains("is-batch")) clearAll();
+      });
+
+      window.addEventListener("resize", () => {
+        if (hasResult) fitCitation();
+      });
+    })();
+  </script>
+
+  <script>
+    /* Loading screen: the smile is the progress bar, and the app reveals itself
+       once the lookup engine is connected and the intro has had time to play. */
+    (() => {
+      "use strict";
+
+      const MIN_SPLASH_MS = 5200;   // lets the whole intro play out
+      const CREEP_CAP = 88;         // progress slows here until the engine connects
+      const started = performance.now();
+
+      const splash = document.getElementById("splash-screen");
+      const mouth = document.getElementById("smiley-mouth");
+      const counter = document.getElementById("progress-count");
+      const stageLabel = document.getElementById("brand-stage");
+      const wordmark = document.getElementById("brand-wordmark");
+      const subtitle = document.getElementById("brand-subtitle");
+
+      const STAGES = [
+        { at: 0, label: "Warming up" },
+        { at: 35, label: "Loading interface" },
+        { at: 70, label: "Connecting to engine" },
+        { at: 92, label: "Almost ready" },
+        { at: 100, label: "Welcome" },
+      ];
+
+      /* Split text so each letter and word can animate on its own. */
+      function splitLetters(node) {
+        const text = node.textContent;
+        node.setAttribute("aria-label", text);
+        node.textContent = "";
+        [...text].forEach((ch, i) => {
+          const span = document.createElement("span");
+          span.className = "ch";
+          span.setAttribute("aria-hidden", "true");
+          span.style.setProperty("--i", i);
+          span.textContent = ch;
+          node.append(span);
+        });
+      }
+
+      function splitWords(node) {
+        const words = node.textContent.split(" ");
+        node.textContent = "";
+        words.forEach((word, i) => {
+          const span = document.createElement("span");
+          span.className = "word";
+          span.style.setProperty("--i", i);
+          span.textContent = word;
+          node.append(span);
+          if (i < words.length - 1) node.append(" ");
+        });
+      }
+
+      function swapText(node, text) {
+        node.textContent = text;
+        node.classList.remove("swap");
+        void node.offsetWidth; // restart the animation
+        node.classList.add("swap");
+      }
+
+      let stageIndex = -1;
+      function updateStage(value) {
+        let index = 0;
+        STAGES.forEach((stage, i) => {
+          if (value >= stage.at) index = i;
+        });
+        if (index !== stageIndex) {
+          stageIndex = index;
+          swapText(stageLabel, STAGES[index].label);
+        }
+      }
+
+      /* Progress: the smile draws itself, the counter ticks up. */
+      let target = 35;          // interface is on screen
+      let shown = 0;
+      let apiReady = false;
+      let finished = false;
+
+      function render(value) {
+        mouth.style.strokeDashoffset = String(100 - value);
+        mouth.style.strokeOpacity = value > 0 ? "1" : "0";
+        counter.textContent = `${Math.round(value)}%`;
+        updateStage(value);
+      }
+
+      function markApiReady() {
+        if (apiReady) return;
+        apiReady = true;
+        target = Math.max(target, 92);
+      }
+
+      function finish() {
+        if (finished) return;
+        finished = true;
+        splash.classList.add("is-done");
+        swapText(stageLabel, "Welcome");
+        setTimeout(() => {
+          splash.classList.add("is-leaving");
+          document.body.classList.add("is-ready");
+        }, 1300);
+        setTimeout(() => {
+          splash.hidden = true;
+        }, 2500);
+      }
+
+      function frame(now) {
+        if (!apiReady && target < CREEP_CAP) target += 0.02;
+        if (apiReady && now - started >= MIN_SPLASH_MS) target = 100;
+
+        shown += (target - shown) * 0.025;
+
+        if (target === 100 && shown > 99.6) {
+          render(100);
+          finish();
+          return;
+        }
+        render(shown);
+        requestAnimationFrame(frame);
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "F11") {
+          event.preventDefault();
+          window.pywebview?.api?.toggle_fullscreen();
+        }
+      });
+
+      const hasApi = () => Boolean(window.pywebview && window.pywebview.api);
+
+      /* Start */
+      splitLetters(wordmark);
+      splitWords(subtitle);
+      document.querySelectorAll(".app-header, .bento-grid > *").forEach((node, i) => {
+        node.style.setProperty("--i", i);
+      });
+
+      render(0);
+      requestAnimationFrame(frame);
+
+      if (hasApi()) {
+        markApiReady();
+      } else {
+        window.addEventListener("pywebviewready", markApiReady, { once: true });
+        const poll = setInterval(() => {
+          if (hasApi()) {
+            clearInterval(poll);
+            markApiReady();
+          }
+        }, 80);
+      }
+    })();
+  </script>
+
+  <script>
+    /* Multiple-files panel. Layout and styles are the approved design;
+       this block fills it with files and connects it to the backend. */
+    (() => {
+      "use strict";
+
+      const SUPPORTED = ["pdf", "docx", "xlsx"];
+      const MAX_BYTES = 25 * 1024 * 1024;
+      const MAX_FILES = 10;
+
+      const ICON_COPY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+      const ICON_REMOVE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+
+      const $ = (selector) => document.querySelector(selector);
+      const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+
+      const el = {
+        view: $("#bv-view"),
+        app: $(".bento-app"),
+        back: $(".bv-view .btn-back"),
+        list: $(".bv-view .files-list"),
+        count: $(".bv-view .count-badge"),
+        meta: $(".bv-view .meta-pill"),
+        status: $(".bv-view .files-footer .status-pill span:last-child"),
+        hint: $(".bv-view .files-hint"),
+        picker: $("#batch-file-upload"),
+        clear: $$(".bv-view .widget-action-tile")[0],
+        copyAll: $$(".bv-view .widget-action-tile")[1],
+        cite: $(".bv-view .widget-cite-all"),
+        styles: $$(".bv-view .style-btn"),
+        openers: [$("#open-multi"), $("#open-batch")],
+      };
+
+      let style = "APA 7";
+      let busy = false;
+      // { file, state: "queued" | "working" | "done" | "error", citation, warnings, error }
+      let items = [];
+
+      const api = () => (window.pywebview && window.pywebview.api) || null;
+      const setStatus = (text) => { el.status.textContent = text; };
+      const isOpen = () => document.body.classList.contains("is-batch");
+
+      function open() {
+        document.body.classList.add("is-batch");
+        el.view.inert = false;
+        el.app.inert = true;
+        el.view.setAttribute("aria-hidden", "false");
+      }
+
+      function close() {
+        document.body.classList.remove("is-batch");
+        el.view.inert = true;
+        el.app.inert = false;
+        el.view.setAttribute("aria-hidden", "true");
+      }
+
+      function readBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result).split(",")[1]);
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function writeClipboard(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const area = document.createElement("textarea");
+          area.value = text;
+          document.body.append(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
+        }
+      }
+
+      const detailText = (item) => {
+        if (item.state === "done") return item.citation;
+        if (item.state === "error") return item.error;
+        if (item.state === "working") return "Looking up...";
+        return "Waiting";
+      };
+
+      function buildRow(item, index) {
+        const row = document.createElement("article");
+        row.className = "file-row";
+
+        const info = document.createElement("div");
+        info.className = "file-info";
+
+        const name = document.createElement("div");
+        name.className = "file-name";
+        name.textContent = item.file.name;
+
+        const citation = document.createElement("div");
+        citation.className = "file-citation";
+        citation.textContent = detailText(item);
+        if (item.warnings && item.warnings.length) {
+          citation.title = item.warnings.join(" ");
+        }
+
+        info.append(name, citation);
+
+        const actions = document.createElement("div");
+        actions.className = "file-actions";
+
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "btn-copy-row";
+        copy.title = "Copy citation";
+        copy.setAttribute("aria-label", `Copy citation for ${item.file.name}`);
+        copy.innerHTML = ICON_COPY;
+        copy.disabled = item.state !== "done";
+        copy.addEventListener("click", async () => {
+          await writeClipboard(item.citation);
+          setStatus("Citation copied.");
+        });
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "btn-remove";
+        remove.setAttribute("aria-label", `Remove ${item.file.name}`);
+        remove.innerHTML = ICON_REMOVE;
+        remove.disabled = busy;
+        remove.addEventListener("click", () => {
+          items.splice(index, 1);
+          render();
+        });
+
+        actions.append(copy, remove);
+        row.append(info, actions);
+        return row;
+      }
+
+      function render() {
+        el.list.replaceChildren(...items.map(buildRow));
+
+        el.count.textContent = `${items.length} of ${MAX_FILES}`;
+        el.meta.textContent = `${items.length} of ${MAX_FILES}`;
+        el.hint.textContent = `${style} format`;
+
+        el.clear.disabled = busy || items.length === 0;
+        el.copyAll.disabled = busy || !items.some((i) => i.state === "done");
+        el.cite.disabled = busy || items.length === 0;
+        el.styles.forEach((b) => { b.disabled = busy; });
+      }
+
+      async function citeAll() {
+        if (busy || items.length === 0) return;
+        const backend = api();
+        if (!backend) {
+          setStatus("The app is still starting. Try again in a moment.");
+          return;
+        }
+
+        busy = true;
+        render();
+        const pending = items.filter((i) => i.state !== "done");
+
+        for (let n = 0; n < pending.length; n += 1) {
+          const item = pending[n];
+          item.state = "working";
+          setStatus(`Looking up ${n + 1} of ${pending.length}...`);
+          render();
+
+          let reply;
+          try {
+            reply = await backend.cite_file(item.file.name, await readBase64(item.file), style);
+          } catch {
+            reply = { ok: false, error: "The app could not reach its lookup service." };
+          }
+
+          if (reply.ok) {
+            item.state = "done";
+            item.citation = reply.citation;
+            item.warnings = reply.warnings;
+          } else {
+            item.state = "error";
+            item.error = reply.error;
+          }
+          render();
+        }
+
+        busy = false;
+        render();
+        const cited = items.filter((i) => i.state === "done").length;
+        const withNotes = items.some((i) => i.warnings && i.warnings.length);
+        setStatus(`${cited} of ${items.length} cited${withNotes ? ", with notes" : ""}.`);
+      }
+
+      /* Entry and exit */
+      el.openers.forEach((button) => {
+        if (!button) return;
+        button.addEventListener("click", (event) => {
+          event.preventDefault();
+          open();
+        });
+      });
+
+      el.back.addEventListener("click", close);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && isOpen()) close();
+      });
+
+      /* Files */
+      el.picker.addEventListener("change", () => {
+        const picked = Array.from(el.picker.files);
+        el.picker.value = "";
+        const skipped = [];
+
+        for (const file of picked) {
+          const extension = file.name.split(".").pop().toLowerCase();
+          const duplicate = items.some(
+            (i) => i.file.name === file.name && i.file.size === file.size
+          );
+          if (duplicate) continue;
+          if (!SUPPORTED.includes(extension)) {
+            skipped.push(`${file.name} (not supported)`);
+          } else if (file.size > MAX_BYTES) {
+            skipped.push(`${file.name} (over 25 MB)`);
+          } else if (items.length >= MAX_FILES) {
+            skipped.push(`${file.name} (limit is ${MAX_FILES})`);
+          } else {
+            items.push({ file, state: "queued" });
+          }
+        }
+
+        render();
+        if (skipped.length) {
+          setStatus(`Skipped: ${skipped.join(", ")}`);
+        } else if (items.length) {
+          setStatus(`${items.length} ready. Press Cite all.`);
+        }
+      });
+
+      el.clear.addEventListener("click", () => {
+        if (busy) return;
+        items = [];
+        render();
+        setStatus("Ready");
+      });
+
+      el.copyAll.addEventListener("click", async () => {
+        const text = items
+          .filter((i) => i.state === "done")
+          .map((i) => i.citation)
+          .join("\n\n");
+        await writeClipboard(text);
+        setStatus("Copied all citations.");
+      });
+
+      el.cite.addEventListener("click", citeAll);
+
+      el.styles.forEach((button) => {
+        button.addEventListener("click", () => {
+          if (button.classList.contains("active")) return;
+          el.styles.forEach((other) => {
+            const on = other === button;
+            other.classList.toggle("active", on);
+            other.setAttribute("aria-selected", String(on));
+          });
+          style = button.textContent.trim();
+          items.forEach((i) => { i.state = "queued"; });
+          render();
+          citeAll();
+        });
+      });
+
+      el.view.inert = true;
+      el.view.setAttribute("aria-hidden", "true");
+      render();
+    })();
+  </script>
+
+  <script>
+    /* Title bar buttons call the Python window. */
+    (() => {
+      "use strict";
+      const call = (name) => {
+        const api = window.pywebview && window.pywebview.api;
+        if (api && api[name]) api[name]();
+      };
+      document.getElementById("tb-min").addEventListener("click", () => call("minimize"));
+      // The window starts maximized, so the restore icon shows first.
+      let maximized = true;
+      const maxIcon = document.getElementById("tb-icon-maximize");
+      const restoreIcon = document.getElementById("tb-icon-restore");
+      const showMaxIcon = () => {
+        maxIcon.style.display = maximized ? "none" : "";
+        restoreIcon.style.display = maximized ? "" : "none";
+      };
+      document.getElementById("tb-max").addEventListener("click", () => {
+        call("toggle_maximize");
+        maximized = !maximized;
+        showMaxIcon();
+      });
+      showMaxIcon();
+      document.getElementById("tb-close").addEventListener("click", () => call("close_window"));
+    })();
+  </script>
+
+</body>
+</html>
