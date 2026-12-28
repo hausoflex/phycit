@@ -14,7 +14,7 @@ Warnings about missing fields go to stderr, so you can still copy the citation c
 
 ## Desktop app
 
-Download the app zip from the [Releases](https://github.com/hauseflex/phycit/releases) page, extract it, and double-click `Phycit.exe`. No Python install is needed.
+Download the app zip from the [Releases](https://github.com/hausoflex/phycit/releases) page, extract it, and double-click `Phycit.exe`. No Python install is needed.
 
 Paste a link or ISBN, choose APA or MLA, and click **Cite**. Then click **Copy**.
 
