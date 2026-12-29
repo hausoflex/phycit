@@ -1,6 +1,7 @@
 ![Phycit](docs/phycit-banner.gif)
 
 Cite any web page, book, or document in seconds. Phycit creates APA 7 and MLA 9 citations from a link, an ISBN, or a PDF, DOCX, or XLSX file.
+#
 
 ## Download
 
