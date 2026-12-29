@@ -1,28 +1,39 @@
+![Phycit](docs/phycit-banner.gif)
+
 # Phycit
 
-Generate APA 7 and MLA 9 citations from a web link or an ISBN, straight from your terminal.
+Cite any web page, book, or document in seconds. Phycit creates APA 7 and MLA 9 citations from a link, an ISBN, or a PDF, DOCX, or XLSX file.
 
-```console
-$ phycit "https://example.org/article"
-Cruz, A. (2023). Teaching With Primary Sources. Learning Journal. https://example.org/article
+## Download
 
-$ phycit 978-0-393-97950-3 --style mla
-Starnes, Daren S. The Practice of Statistics. W. H. Freeman, 2021.
-```
+Get the Windows app from the [latest release](https://github.com/hausoflex/phycit/releases/latest).
 
-Warnings about missing fields go to stderr, so you can still copy the citation cleanly.
+1. Download `Phycit-0.1.0-windows.zip`.
+2. Extract the whole folder.
+3. Run `Phycit.exe`. No Python install is needed.
 
-## Desktop app
+Keep the folder together, since the app needs the files beside it.
 
-Download the app zip from the [Releases](https://github.com/hausoflex/phycit/releases) page, extract it, and double-click `Phycit.exe`. No Python install is needed.
+## Using the desktop app
 
-Paste a link or ISBN, choose APA or MLA, and click **Cite**. Then click **Copy**.
+Paste a link or ISBN, or upload a file, choose APA or MLA, and click **Generate**. Then click **Copy**.
+
+To cite several files at once, click **Upload multiple files** under the upload box. You can cite up to 10 files at a time.
 
 ## Command line
 
-For developers and scripting, Phycit also has a command-line interface.
+For developers and scripting, Phycit also has a command-line tool.
 
-## Installation
+```console
+phycit "https://www.python.org"
+phycit 9780393979503 --style mla
+```
+
+Warnings about missing details go to stderr, so the citation itself is easy to copy.
+
+Run `phycit --help` for all options.
+
+## Installation (from source)
 
 Requires Python 3.10 or newer.
 
@@ -30,23 +41,18 @@ Requires Python 3.10 or newer.
 git clone https://github.com/hausoflex/phycit.git
 cd phycit
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+.venv\Scripts\activate        # Windows (Mac/Linux: source .venv/bin/activate)
 pip install -e .
 ```
 
-## Usage
-
-```console
-phycit <link-or-isbn> [--style apa|mla]
-```
+## Supported sources
 
 | Input | Source |
 | --- | --- |
-| `https://...` | Citation metadata from the page's `<meta>` tags |
+| `https://...` | Citation details from the page's `<meta>` tags |
+| Link to a PDF, DOCX, or XLSX | Title, author, and date from the file's own properties |
 | ISBN-10 or ISBN-13 | Book record from the [Open Library](https://openlibrary.org) API |
-| PDF, DOCX, or XLSX file | Title, author, and date from the file's own properties (desktop app) |
-
-Run `phycit --help` for all options.
+| PDF, DOCX, or XLSX file (desktop app) | Title, author, and date from the file's own properties |
 
 ## Development
 
@@ -58,22 +64,7 @@ ruff check .
 
 Tests run offline. Web extraction is tested against saved HTML fixtures.
 
-## Project layout
-
-```
-src/phycit/
-├── cli.py            argument parsing and output only
-├── detect.py         identifies the input type
-├── models.py         the Source data type
-├── extractors/       one module per input type (web, isbn)
-└── formatters/       one module per citation style (apa, mla)
-```
-
-Extractors produce a `Source`. Formatters turn a `Source` into text. Neither knows about the other, so adding a style or an input type does not touch the rest of the code.
-
 ## Building the Windows app
-
-Requires Python 3.10 or newer.
 
 ```console
 pip install -e ".[dev]"
@@ -82,9 +73,24 @@ scripts\build_windows.bat
 
 The result is the `dist\Phycit` folder. Run `Phycit.exe` inside it. To share the app, zip the whole folder.
 
+## Project layout
+
+```
+src/phycit/
+├── cli.py            argument parsing and output only
+├── app.py            desktop window and bridge to the page
+├── web/              the desktop app's interface (HTML, CSS, JS)
+├── detect.py         identifies the input type
+├── models.py         the Source data type
+├── extractors/       one module per input type (web, isbn, documents)
+└── formatters/       one module per citation style (apa, mla)
+```
+
+Extractors produce a `Source`. Formatters turn a `Source` into text. Neither knows about the other, so adding a style or an input type does not touch the rest of the code.
+
 ## Roadmap
 
-- Italic output for titles in a rich-text mode
+- Italic titles in the result
 - Chicago and Harvard styles
 
 ## Contributing
