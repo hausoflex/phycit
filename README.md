@@ -1,4 +1,4 @@
- <div align="center">
+<div align="center">
   <img src="docs/phycit-banner.gif" alt="Phycit" width="100%">
 
   # Phycit
@@ -161,6 +161,12 @@ Please run the relevant tests before submitting a pull request.
 
 ## License
 
-Distributed under the [MIT License](LICENSE).
+Phycit is released under the [MIT License](LICENSE).
+
+You are free to use, modify, distribute, and sell the software, including modified versions.
+
+If you redistribute Phycit or substantial portions of its source code, you must retain the original copyright notice and permission notice.
+
+**Copyright (c) 2026 Lex Cruz.**
 
 <!-- Trigger GitHub language statistics refresh -->
