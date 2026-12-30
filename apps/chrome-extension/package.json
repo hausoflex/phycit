@@ -1,0 +1,13 @@
+{
+  "name": "phycit-chrome",
+  "version": "0.1.14",
+  "private": true,
+  "description": "Phycit Chrome extension: citation rules and popup tests.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test_citation.js && node test_popup.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

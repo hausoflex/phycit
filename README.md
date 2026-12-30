@@ -1,109 +1,90 @@
 ![Phycit](docs/phycit-banner.gif)
 
-Cite any web page, book, or document in seconds. Phycit creates APA 7 and MLA 9 citations from a link, an ISBN, or a PDF, DOCX, or XLSX file.
-#
+Phycit creates APA 7 and MLA 9 citations for web pages, books, and documents.
 
-## Download
+This repository holds two implementations of Phycit:
 
-Get the Windows app from the [latest release](https://github.com/hausoflex/phycit/releases/latest).
+| Implementation | Folder | Status |
+| --- | --- | --- |
+| Phycit for Chrome | [`apps/chrome-extension/`](apps/chrome-extension/) | **Primary.** Actively developed. New features go here first. |
+| Phycit for Windows | [`apps/windows/`](apps/windows/) | **Legacy.** The original desktop app and command-line tool. Kept for reference. |
 
-1. Download `Phycit-0.1.0-windows.zip`.
-2. Extract the whole folder.
-3. Run `Phycit.exe`. No Python install is needed.
+The two implementations do not have the same features, and the Windows app is not kept in step with the extension. Do not expect a feature in one to appear in the other.
 
-Keep the folder together, since the app needs the files beside it.
+## Phycit for Chrome (primary)
 
-## Using the desktop app
+Cite the page you are on in one click, or look up a book by ISBN. The extension is plain JavaScript with no build step, and runs on Chrome 114 or newer.
 
-Paste a link or ISBN, or upload a file, choose APA or MLA, and click **Generate**. Then click **Copy**.
+**Install (developer mode)**
 
-To cite several files at once, click **Upload multiple files** under the upload box. You can cite up to 10 files at a time.
+1. Clone the repo, or download the `apps/chrome-extension` folder.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the `apps/chrome-extension` folder.
+4. Pin Phycit from the puzzle icon, then open a web page and click it.
 
-## Command line
-
-For developers and scripting, Phycit also has a command-line tool.
+**Test**
 
 ```console
-phycit "https://www.python.org"
-phycit 9780393979503 --style mla
+cd apps/chrome-extension
+npm install
+npx playwright install chromium
+npm test
 ```
 
-Warnings about missing details go to stderr, so the citation itself is easy to copy.
+Full details are in [`apps/chrome-extension/README.md`](apps/chrome-extension/README.md).
 
-Run `phycit --help` for all options.
+## Phycit for Windows (legacy)
 
-## Installation (from source)
+The original desktop app and `phycit` command-line tool, written in Python 3.10 or newer. It is kept for reference and is not the primary Phycit app.
 
-Requires Python 3.10 or newer.
+**Install from source**
 
 ```console
 git clone https://github.com/hausoflex/phycit.git
-cd phycit
+cd phycit/apps/windows
 python -m venv .venv
-.venv\Scripts\activate        # Windows (Mac/Linux: source .venv/bin/activate)
+.venv\Scripts\activate
 pip install -e .
 ```
 
-## Supported sources
+Run the desktop app with `phycit-gui`, or the command-line tool with `phycit "https://www.python.org"`.
 
-| Input | Source |
-| --- | --- |
-| `https://...` | Citation details from the page's `<meta>` tags |
-| Link to a PDF, DOCX, or XLSX | Title, author, and date from the file's own properties |
-| ISBN-10 or ISBN-13 | Book record from the [Open Library](https://openlibrary.org) API |
-| PDF, DOCX, or XLSX file (desktop app) | Title, author, and date from the file's own properties |
-
-## Development
+**Test and build**
 
 ```console
 pip install -e ".[dev]"
 pytest
 ruff check .
-```
-
-Tests run offline. Web extraction is tested against saved HTML fixtures.
-
-## Building the Windows app
-
-```console
-pip install -e ".[dev]"
 scripts\build_windows.bat
 ```
 
-The result is the `dist\Phycit` folder. Run `Phycit.exe` inside it. To share the app, zip the whole folder.
+The build writes `dist\Phycit\Phycit.exe`. Full details are in [`apps/windows/README.md`](apps/windows/README.md).
 
-## Project layout
+## Repository layout
 
 ```
-src/phycit/
-├── cli.py            argument parsing and output only
-├── app.py            desktop window and bridge to the page
-├── web/              the desktop app's interface (HTML, CSS, JS)
-├── detect.py         identifies the input type
-├── models.py         the Source data type
-├── extractors/       one module per input type (web, isbn, documents)
-└── formatters/       one module per citation style (apa, mla)
+phycit/
+├── apps/
+│   ├── chrome-extension/     Chrome extension (primary)
+│   └── windows/              Python desktop app and command-line tool (legacy)
+├── docs/                     Shared images used by the READMEs
+├── .github/workflows/        CI: runs the tests for both apps
+├── .gitignore
+├── LICENSE
+└── README.md
 ```
 
-Extractors produce a `Source`. Formatters turn a `Source` into text. Neither knows about the other, so adding a style or an input type does not touch the rest of the code.
+## Privacy
 
-## Roadmap
+Each implementation handles data differently. Details for each are below, and each app's README has more.
 
-- Italic titles in the result
-- Chicago and Harvard styles
+- **Chrome extension.** It reads the title, authors, date, site name, and URL of the page you are on, and only when you click Phycit. ISBN lookups are sent to [Open Library](https://openlibrary.org) and Google Books. The extension does not save data in browser storage.
+- **Windows app.** Links you enter are fetched from their websites. ISBNs are looked up on [Open Library](https://openlibrary.org). Linked PDF, DOCX, and XLSX files are downloaded from the link you give and read on your computer. Uploaded files are read on your computer and are not sent anywhere.
 
 ## Contributing
 
-Bug reports, new citation styles, and input types are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports, new citation styles, and input types are welcome. Contributions to the extension are the priority. For the Windows app, see [`apps/windows/CONTRIBUTING.md`](apps/windows/CONTRIBUTING.md). Run the tests for the app you change before opening a pull request.
 
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-## Privacy
-
-Phycit runs on your computer. Links and ISBNs are sent to the website or to [Open Library](https://openlibrary.org) to look up the source. Uploaded and linked PDF, DOCX, and XLSX files are read on your computer, and uploaded files are never sent anywhere.
-
-## Trademark
-
-The code is licensed under MIT. The name "Phycit" and the Phycit logo are not covered by that license. You may use the code freely, but you may not use the name or logo for a derived product without permission.

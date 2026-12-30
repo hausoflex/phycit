@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phycit</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <img id="logo" class="logo" src="icons/icon128.png" alt="" width="36" height="36" />
+        <div class="brand-text bubble">
+          <h1 id="brand-title">Phycit</h1>
+          <p id="tagline" class="tagline">Citations are one click away.</p>
+        </div>
+      </div>
+    </header>
+
+
+    <div class="tabs" role="tablist" aria-label="Citation style">
+      <span class="tabs-thumb" aria-hidden="true"></span>
+      <button type="button" class="tab active" data-style="APA 7" role="tab" aria-selected="true">APA 7</button>
+      <button type="button" class="tab" data-style="MLA 9" role="tab" aria-selected="false">MLA 9</button>
+    </div>
+
+    <main class="panel" id="panel" aria-live="polite"></main>
+
+    <section class="card isbn" aria-label="Look up a book by ISBN">
+      <div class="card-label">Book by ISBN</div>
+      <div class="field">
+        <svg viewBox="0 0 24 24" class="field-icon" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/></svg>
+        <input id="isbn" type="text" placeholder="978-0-13-235088-4" autocomplete="off" spellcheck="false" />
+        <button type="button" class="btn ghost small" id="lookup">Look up</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="citation.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

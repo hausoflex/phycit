@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Phycit",
+  "version": "0.1.14",
+  "description": "Cite the page you're on in APA 7 or MLA 9, in one click. Free and open source.",
+  "minimum_chrome_version": "114",
+  "permissions": ["activeTab", "scripting", "clipboardWrite"],
+  "host_permissions": ["https://openlibrary.org/*", "https://www.googleapis.com/*"],
+  "action": {
+    "default_title": "Phycit",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

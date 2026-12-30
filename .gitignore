@@ -11,3 +11,6 @@ htmlcov/
 .DS_Store
 .vscode/
 .idea/
+node_modules/
+*.zip
+Thumbs.db
