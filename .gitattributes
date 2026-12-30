@@ -1,0 +1,4 @@
+apps/chrome-extension/citation.js linguist-detectable=true linguist-vendored=false linguist-generated=false linguist-documentation=false
+apps/chrome-extension/popup.js linguist-detectable=true linguist-vendored=false linguist-generated=false linguist-documentation=false
+apps/chrome-extension/test_citation.js linguist-detectable=true linguist-vendored=false linguist-generated=false linguist-documentation=false
+apps/chrome-extension/test_popup.js linguist-detectable=true linguist-vendored=false linguist-generated=false linguist-documentation=false
