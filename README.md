@@ -1,90 +1,164 @@
-![Phycit](docs/phycit-banner.gif)
+ <div align="center">
+  <img src="docs/phycit-banner.gif" alt="Phycit" width="100%">
 
-Phycit creates APA 7 and MLA 9 citations for web pages, books, and documents.
+  # Phycit
 
-This repository holds two implementations of Phycit:
+  **A citation generator for APA 7 and MLA 9.**
 
-| Implementation | Folder | Status |
-| --- | --- | --- |
-| Phycit for Chrome | [`apps/chrome-extension/`](apps/chrome-extension/) | **Primary.** Actively developed. New features go here first. |
-| Phycit for Windows | [`apps/windows/`](apps/windows/) | **Legacy.** The original desktop app and command-line tool. Kept for reference. |
+  Phycit generates formatted citations for web pages, books, and documents.
 
-The two implementations do not have the same features, and the Windows app is not kept in step with the extension. Do not expect a feature in one to appear in the other.
+  [![License](https://img.shields.io/github/license/hausoflex/phycit)](LICENSE)
+  [![Last Commit](https://img.shields.io/github/last-commit/hausoflex/phycit)](https://github.com/hausoflex/phycit/commits/main)
+</div>
 
-## Phycit for Chrome (primary)
+---
 
-Cite the page you are on in one click, or look up a book by ISBN. The extension is plain JavaScript with no build step, and runs on Chrome 114 or newer.
+## Applications
 
-**Install (developer mode)**
+This repository contains two independent implementations of Phycit.
 
-1. Clone the repo, or download the `apps/chrome-extension` folder.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the `apps/chrome-extension` folder.
-4. Pin Phycit from the puzzle icon, then open a web page and click it.
+| Application | Status | Description |
+|---|---|---|
+| [Chrome Extension](apps/chrome-extension/) | Primary | Actively developed browser extension. |
+| [Windows Application](apps/windows/) | Legacy | Original desktop application and CLI. |
 
-**Test**
+Both implementations are maintained independently. Their features and development status may differ.
 
-```console
+---
+
+## Phycit for Chrome
+
+The primary implementation of Phycit, designed to generate citations directly from the browser.
+
+### Features
+
+- APA 7 and MLA 9 citation formatting.
+- Automatic webpage metadata extraction.
+- ISBN lookup through Google Books and Open Library.
+- Editable citation fields.
+- Citation review notes.
+- Formatted copying with italics preserved.
+- URL cleaning.
+
+**Requirements:** Google Chrome 114 or newer.
+
+### Installation
+
+1. Clone the repository or download the ZIP archive.
+2. Open `chrome://extensions` in Chrome.
+3. Enable **Developer mode**.
+4. Select **Load unpacked**.
+5. Choose the `apps/chrome-extension/` directory.
+
+### Development
+
+```bash
 cd apps/chrome-extension
 npm install
 npx playwright install chromium
 npm test
 ```
 
-Full details are in [`apps/chrome-extension/README.md`](apps/chrome-extension/README.md).
+See the [Chrome Extension README](apps/chrome-extension/README.md) for implementation details.
 
-## Phycit for Windows (legacy)
+---
 
-The original desktop app and `phycit` command-line tool, written in Python 3.10 or newer. It is kept for reference and is not the primary Phycit app.
+## Phycit for Windows
 
-**Install from source**
+The original Python implementation, providing a desktop interface and command-line citation generator.
 
-```console
+### Requirements
+
+- Windows
+- Python 3.10 or newer
+
+### Installation
+
+```powershell
 git clone https://github.com/hausoflex/phycit.git
 cd phycit/apps/windows
+
 python -m venv .venv
 .venv\Scripts\activate
+
 pip install -e .
 ```
 
-Run the desktop app with `phycit-gui`, or the command-line tool with `phycit "https://www.python.org"`.
+### Usage
 
-**Test and build**
+Launch the desktop application:
 
-```console
+```bash
+phycit-gui
+```
+
+Generate a citation through the command line:
+
+```bash
+phycit "https://www.python.org"
+```
+
+### Testing and Building
+
+```bash
 pip install -e ".[dev]"
 pytest
 ruff check .
 scripts\build_windows.bat
 ```
 
-The build writes `dist\Phycit\Phycit.exe`. Full details are in [`apps/windows/README.md`](apps/windows/README.md).
+The Windows build generates `dist/Phycit/Phycit.exe`.
 
-## Repository layout
+See the [Windows Application README](apps/windows/README.md) for implementation details.
 
-```
+---
+
+## Privacy
+
+Each implementation handles data differently.
+
+### Chrome Extension
+
+- Reads webpage metadata and its URL when the popup is opened.
+- Uses Google Books and Open Library for ISBN lookups.
+- Does not save browsing data in browser storage.
+
+### Windows Application
+
+- Fetches webpages from user-provided URLs.
+- Uses Open Library for ISBN lookups.
+- Downloads linked PDF, DOCX, and XLSX files for local processing.
+- Processes uploaded documents locally.
+
+Refer to the individual application documentation for additional details.
+
+---
+
+## Repository Structure
+
+```text
 phycit/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── apps/
-│   ├── chrome-extension/     Chrome extension (primary)
-│   └── windows/              Python desktop app and command-line tool (legacy)
-├── docs/                     Shared images used by the READMEs
-├── .github/workflows/        CI: runs the tests for both apps
+│   ├── chrome-extension/
+│   └── windows/
+├── docs/
+│   └── phycit-banner.gif
 ├── .gitignore
 ├── LICENSE
 └── README.md
 ```
 
-## Privacy
-
-Each implementation handles data differently. Details for each are below, and each app's README has more.
-
-- **Chrome extension.** It reads the title, authors, date, site name, and URL of the page you are on, and only when you click Phycit. ISBN lookups are sent to [Open Library](https://openlibrary.org) and Google Books. The extension does not save data in browser storage.
-- **Windows app.** Links you enter are fetched from their websites. ISBNs are looked up on [Open Library](https://openlibrary.org). Linked PDF, DOCX, and XLSX files are downloaded from the link you give and read on your computer. Uploaded files are read on your computer and are not sent anywhere.
-
 ## Contributing
 
-Bug reports, new citation styles, and input types are welcome. Contributions to the extension are the priority. For the Windows app, see [`apps/windows/CONTRIBUTING.md`](apps/windows/CONTRIBUTING.md). Run the tests for the app you change before opening a pull request.
+Contributions are welcome. Bug reports, citation accuracy improvements, and feature enhancements are encouraged.
+
+Development is focused on the Chrome extension. The Windows application remains a separate legacy implementation.
+
+Please run the relevant tests before submitting a pull request.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Distributed under the [MIT License](LICENSE).
