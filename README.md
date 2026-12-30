@@ -162,3 +162,5 @@ Please run the relevant tests before submitting a pull request.
 ## License
 
 Distributed under the [MIT License](LICENSE).
+
+<!-- Trigger GitHub language statistics refresh -->
